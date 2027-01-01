@@ -15,7 +15,7 @@ if(j==2)B[a]^=1;
 for(let b=0;b<N;b++)if(j==2?Math.abs(a%n-b%n)+Math.abs((a/n|0)-(b/n|0))<=1:b==a||b==a+n)A[b]=(A[b]+1)%(j==2?2:4)
 }
 function start(l){
-lastBeat=-1;L=l;j=l%6;d=l/6|0;M=1;track(d+1);I=F=H=R=0;V=K=-1;
+lastBeat=-1;L=l;j=l%6;d=l/6|0;M=1;track(l+1);I=F=H=R=0;V=K=-1;
 n=j==1?4:d<2?3:4;N=j==1&&d<2?8:n*n;
 let s=1327+l,r=a=>(s=s*16807%2147483647)%a;
 A=Array.from({length:N},(_,i)=>i);B=A.map(()=>0);Q=Array.from({length:d+3},()=>r(N));
