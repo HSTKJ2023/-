@@ -1,0 +1,30 @@
+name: Inspect existing iPhone packages
+on:
+  push:
+    branches: ['games/five-isles-20270102']
+    paths: ['.github/workflows/inspect-isles.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: macos-15-intel
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preboot an iPhone simulator
+        run: python3 -u tools/simulator.py --preboot
+      - name: Retrieve the original five files
+        uses: actions/download-artifact@v8
+        with:
+          path: originals
+          run-id: '53182599572'
+          github-token: ${{ github.token }}
+          pattern: '*.ipa'
+          skip-decompress: true
+      - name: Verify downloaded checksums, archives, game assets and soundtracks
+        run: python3 -u tools/inspect_release.py
+      - name: Exercise first touch and audio in a temporary iOS simulator host
+        run: python3 -u tools/simulator.py
