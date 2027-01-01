@@ -1,0 +1,52 @@
+name: Five Isles for iPhone
+on:
+  push:
+    branches: ['games/five-isles-20270102']
+    paths: ['build.request']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test game logic and create five arm64 iOS packages
+        run: bash build.sh
+      - name: Save Ember.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/Ember.ipa
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save Skywake.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/Skywake.ipa
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save Tides.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/Tides.ipa
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save Rampart.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/Rampart.ipa
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save Lumen.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/Lumen.ipa
+          archive: false
+          retention-days: 30
+          if-no-files-found: error
